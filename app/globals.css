@@ -1,19 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+/* One dark theme. The single accent is the red of Duke's nose, lifted a little so it reads on black. */
+@theme {
+  --color-ink: #090b0f;
+  --color-panel: #10141a;
+  --color-line: #222933;
+  --color-mute: #8d98a8;
+  --color-ember: #ff5a45;
+  --color-ember-soft: #ff8f7e;
+}
+
+html {
+  color-scheme: dark; /* scrollbars and form controls follow the page */
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* the sticky header must not cover a section's heading */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-ink);
+  color: #e7eaf0;
   font-family: var(--font-sans), sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-ember) 35%, transparent);
+}
+
+/* A faint grid that fades out downwards, with a glow of the accent in the corner. */
+.backdrop {
+  background-image:
+    radial-gradient(60rem 30rem at 85% 10%, color-mix(in srgb, var(--color-ember) 14%, transparent), transparent 70%),
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
