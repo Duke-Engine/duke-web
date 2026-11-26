@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# duke-web
 
-## Getting Started
+The site of [duke-engine](https://github.com/Duke-Engine/duke-engine): what the engine is, the games made with it, and a
+download button for each game's latest release. Next.js (App Router), deployed on Vercel.
 
-First, run the development server:
+A game's page reads its latest GitHub release (version, date, files) and offers the installer that fits the visitor's
+system. Downloads go straight from GitHub: `/download/<game>/<platform>` answers with a redirect to a short-lived signed
+link, so it works for a private repository too and no file passes through the site.
 
-```bash
+## Running
+
+```
+cp .env.example .env.local   # and fill it in
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without `.env.local`, with the GitHub CLI signed in: `GITHUB_TOKEN=$(gh auth token) npm run dev`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm test        # node --test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+| Name | What |
+| --- | --- |
+| `GITHUB_TOKEN` | Reads the releases. Fine-grained, owner `Duke-Engine`, only the private game repositories, `Contents: Read-only`. |
+| `REVALIDATE_SECRET` | The key a game's CI sends to `/api/revalidate` after a release. |
 
-To learn more about Next.js, take a look at the following resources:
+## Adding a game
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add an entry to [`games.json`](games.json): `slug`, `name`, `repo` (`owner/name`), `tagline`, `description`, `cover` and
+`shots` (paths under `public/games/<slug>/`; `cover` may be `null` and `shots` empty). The page finds the installers in
+the repository's latest release by extension: `.msi`, `.dmg`, `.deb`, `.rpm`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## A new release
 
-## Deploy on Vercel
+The release is cached for an hour. To show a new one at once, the game's CI calls:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+curl -fsS -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" "https://<site>/api/revalidate?game=<slug>"
+```

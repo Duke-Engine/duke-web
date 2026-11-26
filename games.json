@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "romchi",
+    "name": "Duke Romchi",
+    "repo": "Duke-Engine/duke-romchi",
+    "tagline": "A first-person window workshop, with a town outside the door.",
+    "description": "Take an order at the workshop computer, draw the window and send it to the TV. Cut the profiles on the saw, tick them off the cutting plan, then assemble the window stage by stage and get a score. Outside the door there is an open world to walk: a town and its market, farms, a forest, a river and the mountains.",
+    "cover": "/games/romchi/open_world_card.jpg",
+    "shots": [
+      "/games/romchi/open_world_dusk.jpg",
+      "/games/romchi/open_world_farm.jpg",
+      "/games/romchi/open_world_forest.jpg",
+      "/games/romchi/open_world_hut.jpg",
+      "/games/romchi/open_world_map.jpg",
+      "/games/romchi/open_world_market.jpg",
+      "/games/romchi/open_world_mountain_house.jpg",
+      "/games/romchi/open_world_night.jpg",
+      "/games/romchi/open_world_peak.jpg",
+      "/games/romchi/open_world_river.jpg",
+      "/games/romchi/open_world_street.jpg",
+      "/games/romchi/open_world_town.jpg"
+    ]
+  },
+  {
+    "slug": "dungeon",
+    "name": "Duke Dungeon",
+    "repo": "Duke-Engine/duke-dungeon",
+    "tagline": "A 3D roguelike whose floors are drawn from a seed.",
+    "description": "A 3D roguelike. Every floor is drawn from a seed, or played as a stage: a floor drawn once and frozen, the same every time. The game uses only the engine's public API, so it is also the proof that the engine is enough to make a whole game.",
+    "cover": null,
+    "shots": []
+  }
+]
