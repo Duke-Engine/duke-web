@@ -3,6 +3,8 @@
 The site of [duke-engine](https://github.com/Duke-Engine/duke-engine): what the engine is, the games made with it, and a
 download button for each game's latest release. Next.js (App Router), deployed on Vercel.
 
+Live at https://duke-web-eight.vercel.app.
+
 A game's page reads its latest GitHub release (version, date, files) and offers the installer that fits the visitor's
 system. Downloads go straight from GitHub: `/download/<game>/<platform>` answers with a redirect to a short-lived signed
 link, so it works for a private repository too and no file passes through the site.
@@ -25,7 +27,7 @@ npm run build
 
 | Name | What |
 | --- | --- |
-| `GITHUB_TOKEN` | Reads the releases. Fine-grained, owner `Duke-Engine`, only the private game repositories, `Contents: Read-only`. |
+| `GITHUB_TOKEN` | Reads the releases. Fine-grained, owner `Duke-Engine`, only the private game repositories, `Contents: Read-only`. The one on Vercel expires on 2027-11-27: replace it before then, or the private games' pages show no release. |
 | `REVALIDATE_SECRET` | The key a game's CI sends to `/api/revalidate` after a release. |
 
 ## Adding a game
